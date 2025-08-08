@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Aéreos Siempre en Conexión</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header class="hero">
+    <div class="brand">
+      <div class="logo">✈️</div>
+      <div>
+        <h1>Aéreos Siempre en Conexión</h1>
+        <p class="tagline">El placer de volar y hacer negocios.</p>
+      </div>
+    </div>
+    <button id="btnEntrar" class="primary">Entrar al sistema</button>
+  </header>
+
+  <main id="app" class="container hidden">
+    <nav class="topnav">
+      <button class="tablink active" data-tab="reservar">Reservaciones</button>
+      <button class="tablink" data-tab="historial">Historial</button>
+      <a class="link" href="https://www.google.com/flights?hl=es" target="_blank" rel="noopener">Buscar en Google Flights</a>
+    </nav>
+
+    <section id="reservar" class="tabcontent active">
+      <h2>Nueva reservación</h2>
+      <form id="formReserva" class="form">
+        <div class="row">
+          <label>Nombre del cliente</label>
+          <input name="cliente" required placeholder="Ej. Juan Pérez"/>
+        </div>
+        <div class="row two">
+          <div>
+            <label>Origen</label>
+            <input name="origen" required placeholder="Ej. MEX"/>
+          </div>
+          <div>
+            <label>Destino</label>
+            <input name="destino" required placeholder="Ej. CUN"/>
+          </div>
+        </div>
+        <div class="row two">
+          <div>
+            <label>Aerolínea (opcional)</label>
+            <input name="aerolinea" placeholder="Ej. Aeroméxico"/>
+          </div>
+          <div>
+            <label>Pasajeros</label>
+            <input name="pasajeros" type="number" min="1" value="1" required/>
+          </div>
+        </div>
+        <div class="row two">
+          <div>
+            <label>Fecha de salida</label>
+            <input name="salida" type="date" required/>
+          </div>
+          <div>
+            <label>Fecha de regreso</label>
+            <input name="regreso" type="date"/>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="primary">Guardar reservación</button>
+          <button type="reset" class="ghost">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="historial" class="tabcontent">
+      <h2>Historial de reservaciones</h2>
+      <div class="tablewrap">
+        <table id="tablaHistorial">
+          <thead>
+            <tr>
+              <th>Folio</th>
+              <th>Cliente</th>
+              <th>Origen</th>
+              <th>Destino</th>
+              <th>Salida</th>
+              <th>Regreso</th>
+              <th>Aerolínea</th>
+              <th>Pasajeros</th>
+              <th>Creado</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button id="btnExportar" class="ghost">Exportar CSV</button>
+        <button id="btnBorrar" class="danger">Borrar todo</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>© <span id="year"></span> Aéreos Siempre en Conexión</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
